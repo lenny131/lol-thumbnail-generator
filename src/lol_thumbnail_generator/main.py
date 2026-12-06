@@ -1,47 +1,39 @@
+from lol_thumbnail_generator.services.data_dragon.data_dragon_fetcher import DataDragonFetcher
 from lol_thumbnail_generator.services.match_data_importer.file_match_data_importer import FileMatchDataImporter
 from pathlib import Path
+import sys
+from PySide6.QtGui import QGuiApplication
+from PySide6.QtQml import QQmlApplicationEngine
+from PySide6.QtCore import QObject, Slot, Property, Signal
 
-player_name = "GoldenDango"
-player_tagline = "49583"
+class Backend(QObject):
+    def __init__(self):
+        super().__init__()
+        self.match_results = None
+        self.ddragon = DataDragonFetcher("https://ddragon.leagueoflegends.com/", f"{Path(__file__).resolve().parent}/ddragon_cache/")
 
-importer = FileMatchDataImporter(f"{Path(__file__).resolve().parent}/sample_match_data.json", player_name, player_tagline)
-match_results = importer.get_results()
-print(f"Match ID: {match_results.match_id}")
-print(f"Blue Top: {match_results.blue_team.top.game_name}#{match_results.blue_team.top.tagline}: {match_results.blue_team.top.champion[1]}")
-print(f"Blue Jungle: {match_results.blue_team.jungle.game_name}#{match_results.blue_team.jungle.tagline}: {match_results.blue_team.jungle.champion[1]}")
-print(f"Blue Mid: {match_results.blue_team.mid.game_name}#{match_results.blue_team.mid.tagline}: {match_results.blue_team.mid.champion[1]}")
-print(f"Blue Bot: {match_results.blue_team.bot.game_name}#{match_results.blue_team.bot.tagline}: {match_results.blue_team.bot.champion[1]}")
-print(f"Blue Support: {match_results.blue_team.support.game_name}#{match_results.blue_team.support.tagline}: {match_results.blue_team.support.champion[1]}")
-print(f"Red Top: {match_results.red_team.top.game_name}#{match_results.red_team.top.tagline}: {match_results.red_team.top.champion[1]}")
-print(f"Red Jungle: {match_results.red_team.jungle.game_name}#{match_results.red_team.jungle.tagline}: {match_results.red_team.jungle.champion[1]}")
-print(f"Red Mid: {match_results.red_team.mid.game_name}#{match_results.red_team.mid.tagline}: {match_results.red_team.mid.champion[1]}")
-print(f"Red Bot: {match_results.red_team.bot.game_name}#{match_results.red_team.bot.tagline}: {match_results.red_team.bot.champion[1]}")
-print(f"Red Support: {match_results.red_team.support.game_name}#{match_results.red_team.support.tagline}: {match_results.red_team.support.champion[1]}")
-print()
-print(f"Results for {match_results.player.game_name}#{match_results.player.tagline}:")
-print(f"Champion: {match_results.player.champion}")
-print(f"Team: {match_results.player.team}")
-print(f"Role: {match_results.player.role}")
-print(f"KDA: {match_results.player.kills}/{match_results.player.deaths}/{match_results.player.assists}")
-print(f"CS/min: {match_results.player.cs_per_min}")
-print(f"Item 1: {match_results.player.item1}")
-print(f"Item 2: {match_results.player.item2}")
-print(f"Item 3: {match_results.player.item3}")
-print(f"Item 4: {match_results.player.item4}")
-print(f"Item 5: {match_results.player.item5}")
-print(f"Item 6: {match_results.player.item6}")
-print(f"Trinket: {match_results.player.trinket}")
-print(f"Role Bound Item {match_results.player.role_bound_item}")
-print(f"Summoner Spell 1: {match_results.player.summoner_spell1}")
-print(f"Summoner Spell 2: {match_results.player.summoner_spell2}")
-print(f"Primary Rune Path: {match_results.player.primary_path}")
-print(f"Keystone Rune: {match_results.player.keystone}")
-print(f"Primary Rune 1: {match_results.player.primary_rune1}")
-print(f"Primary Rune 2: {match_results.player.primary_rune2}")
-print(f"Primary Rune 3: {match_results.player.primary_rune3}")
-print(f"Secondary Rune Path: {match_results.player.secondary_path}")
-print(f"Secondary Rune 1: {match_results.player.secondary_rune1}")
-print(f"Secondary Rune 2: {match_results.player.secondary_rune2}")
-print(f"Shard 1: {match_results.player.shard1}")
-print(f"Shard 2: {match_results.player.shard2}")
-print(f"Shard 3: {match_results.player.shard3}")
+    @Slot(str, str, str, str, result=str)
+    def get_match_results(self, api_key, match_id, game_name, tagline):
+        importer = FileMatchDataImporter(f"{Path(__file__).resolve().parent}/sample_match_data.json", game_name, tagline)
+        self.match_results = importer.get_results()
+        self.ddragon.set_version(self.match_results.version_number)
+        print(f"Version number conversion: {self.match_results.version_number} --> {self.ddragon.version_number}")
+        return self.match_results.get_match_summary()
+
+if __name__ == "__main__":
+    app = QGuiApplication(sys.argv)
+    engine = QQmlApplicationEngine()
+    backend = Backend()
+    engine.rootContext().setContextProperty("backend", backend)
+    engine.addImportPath(sys.path[0])
+    engine.loadFromModule("ui", "Main")
+    if not engine.rootObjects():
+        sys.exit(-1)
+    exit_code = app.exec()
+    del engine
+    sys.exit(exit_code)
+
+# player_name = "GoldenDango"
+# player_tagline = "49583"
+
+

@@ -95,4 +95,4 @@ class MatchResultsJsonParser:
         blue_team = TeamResults(blue_top, blue_jungle, blue_mid, blue_bot, blue_support)
         red_team = TeamResults(red_top, red_jungle, red_mid, red_bot, red_support)
 
-        return MatchResults(self._data["metadata"]["matchId"], blue_team, red_team, player)
+        return MatchResults(self._data["metadata"]["matchId"], self._data["info"]["gameVersion"], blue_team, red_team, player)
