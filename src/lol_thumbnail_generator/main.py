@@ -17,7 +17,23 @@ class Backend(QObject):
         importer = FileMatchDataImporter(f"{Path(__file__).resolve().parent}/sample_match_data.json", game_name, tagline)
         self.match_results = importer.get_results()
         self.ddragon.set_version(self.match_results.version_number)
-        print(f"Version number conversion: {self.match_results.version_number} --> {self.ddragon.version_number}")
+
+        # Get item names
+
+        self.match_results.player.item1.value = self.ddragon.get_item_name(self.match_results.player.item1.id)
+        self.match_results.player.item2.value = self.ddragon.get_item_name(self.match_results.player.item2.id)
+        self.match_results.player.item3.value = self.ddragon.get_item_name(self.match_results.player.item3.id)
+        self.match_results.player.item4.value = self.ddragon.get_item_name(self.match_results.player.item4.id)
+        self.match_results.player.item5.value = self.ddragon.get_item_name(self.match_results.player.item5.id)
+        self.match_results.player.item6.value = self.ddragon.get_item_name(self.match_results.player.item6.id)
+        self.match_results.player.trinket.value = self.ddragon.get_item_name(self.match_results.player.trinket.id)
+        self.match_results.player.role_bound_item.value = self.ddragon.get_item_name(self.match_results.player.role_bound_item.id)
+
+        # Get summoner spell names
+
+        self.match_results.player.summoner_spell1.value = self.ddragon.get_summoner_spell_name(self.match_results.player.summoner_spell1.id)
+        self.match_results.player.summoner_spell2.value = self.ddragon.get_summoner_spell_name(self.match_results.player.summoner_spell2.id)
+
         return self.match_results.get_match_summary()
 
 if __name__ == "__main__":

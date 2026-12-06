@@ -26,16 +26,16 @@ Team: {self.player.team}
 Role: {self.player.role}
 KDA: {self.player.kills}/{self.player.deaths}/{self.player.assists}
 CS/min: {self.player.cs_per_min}
-Item 1: {self.player.item1}
-Item 2: {self.player.item2}
-Item 3: {self.player.item3}
-Item 4: {self.player.item4}
-Item 5: {self.player.item5}
-Item 6: {self.player.item6}
-Trinket: {self.player.trinket}
-Role Bound Item {self.player.role_bound_item}
-Summoner Spell 1: {self.player.summoner_spell1}
-Summoner Spell 2: {self.player.summoner_spell2}
+Item 1: {self.player.item1.id}, {self.player.item1.value}
+Item 2: {self.player.item2.id}, {self.player.item2.value}
+Item 3: {self.player.item3.id}, {self.player.item3.value}
+Item 4: {self.player.item4.id}, {self.player.item4.value}
+Item 5: {self.player.item5.id}, {self.player.item5.value}
+Item 6: {self.player.item6.id}, {self.player.item6.value}
+Trinket: {self.player.trinket.id}, {self.player.trinket.value}
+Role Bound Item {self.player.role_bound_item.id}, {self.player.role_bound_item.value}
+Summoner Spell 1: {self.player.summoner_spell1.id}, {self.player.summoner_spell1.value}
+Summoner Spell 2: {self.player.summoner_spell2.id}, {self.player.summoner_spell2.value}
 Primary Rune Path: {self.player.primary_path}
 Keystone Rune: {self.player.keystone}
 Primary Rune 1: {self.player.primary_rune1}

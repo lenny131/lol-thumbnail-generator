@@ -1,3 +1,4 @@
+from lol_thumbnail_generator.models.id_value import IdValue
 from lol_thumbnail_generator.models.match_results import MatchResults
 from lol_thumbnail_generator.models.team_results import TeamResults
 from lol_thumbnail_generator.models.participant_results import ParticipantResults
@@ -44,10 +45,10 @@ class MatchResultsJsonParser:
             
             newParticipant = ParticipantResults(participant["riotIdGameName"], participant["riotIdTagline"], (participant["championId"], participant["championName"]),
                                                 team, role, participant["kills"], participant["deaths"], participant["assists"],
-                                                (participant["item0"], ""), (participant["item1"], ""), (participant["item2"], ""),
-                                                (participant["item3"], ""), (participant["item4"], ""), (participant["item5"], ""),
-                                                (participant["item6"], ""), (participant["roleBoundItem"], ""),
-                                                cs_per_min, (participant["summoner1Id"], ""), (participant["summoner2Id"], ""),
+                                                IdValue(participant["item0"], ""), IdValue(participant["item1"], ""), IdValue(participant["item2"], ""),
+                                                IdValue(participant["item3"], ""), IdValue(participant["item4"], ""), IdValue(participant["item5"], ""),
+                                                IdValue(participant["item6"], ""), IdValue(participant["roleBoundItem"], ""),
+                                                cs_per_min, IdValue(participant["summoner1Id"], ""), IdValue(participant["summoner2Id"], ""),
                                                 (participant["perks"]["styles"][0]["style"], ""), (participant["perks"]["styles"][0]["selections"][0]["perk"], ""),
                                                 (participant["perks"]["styles"][0]["selections"][1]["perk"], ""), (participant["perks"]["styles"][0]["selections"][2]["perk"], ""),
                                                 (participant["perks"]["styles"][0]["selections"][3]["perk"], ""), (participant["perks"]["styles"][1]["style"], ""),
