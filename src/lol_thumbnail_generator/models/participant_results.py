@@ -1,37 +1,59 @@
+# League of Legends Thumbnail Generator
+# Copyright (C) 2026  Leonard Cohen
+# https://github.com/lenny131/lol-thumbnail-generator
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+########################################################################
+
+# Standard Library Imports
+
+from dataclasses import dataclass
+
+# Local Project Imports
+
+from lol_thumbnail_generator.models.id_value import IdValue
+
+@dataclass
 class ParticipantResults:
-    def __init__(self, game_name, tagline, champion, team, role, kills, deaths, assists,
-                 item1, item2, item3, item4, item5, item6, trinket, role_bound_item,
-                 cs_per_min, summoner_spell1, summoner_spell2,
-                 primary_path, keystone, primary_rune1, primary_rune2, primary_rune3,
-                 secondary_path, secondary_rune1, secondary_rune2,
-                 shard1, shard2, shard3):
-        self.game_name = game_name
-        self.tagline = tagline
-        self.champion = champion
-        self.team = team
-        self.role = role
-        self.kills = kills
-        self.deaths = deaths
-        self.assists = assists
-        self.item1 = item1
-        self.item2 = item2
-        self.item3 = item3
-        self.item4 = item4
-        self.item5 = item5
-        self.item6 = item6
-        self.trinket = trinket
-        self.role_bound_item = role_bound_item
-        self.cs_per_min = cs_per_min
-        self.summoner_spell1 = summoner_spell1
-        self.summoner_spell2 = summoner_spell2
-        self.primary_path = primary_path
-        self.keystone = keystone
-        self.primary_rune1 = primary_rune1
-        self.primary_rune2 = primary_rune2
-        self.primary_rune3 = primary_rune3
-        self.secondary_path = secondary_path
-        self.secondary_rune1 = secondary_rune1
-        self.secondary_rune2 = secondary_rune2
-        self.shard1 = shard1
-        self.shard2 = shard2
-        self.shard3 = shard3
+    ''' Stores participant (player) results. '''
+    game_name:str
+    tagline:str
+    champion: IdValue
+    team: str
+    role: str
+    kills: int
+    deaths: int
+    assists: int
+    item1: IdValue
+    item2: IdValue
+    item3: IdValue
+    item4: IdValue
+    item5: IdValue
+    item6: IdValue
+    trinket: IdValue
+    role_bound_item: IdValue
+    cs_per_min: float
+    summoner_spell1: IdValue
+    summoner_spell2: IdValue
+    primary_path: IdValue
+    keystone: IdValue
+    primary_rune1: IdValue
+    primary_rune2: IdValue
+    primary_rune3: IdValue
+    secondary_path: IdValue
+    secondary_rune1: IdValue
+    secondary_rune2: IdValue
+    shard1: IdValue
+    shard2: IdValue
+    shard3: IdValue

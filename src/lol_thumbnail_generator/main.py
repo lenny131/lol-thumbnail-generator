@@ -1,24 +1,142 @@
-from lol_thumbnail_generator.services.data_dragon.data_dragon_fetcher import DataDragonFetcher
-from lol_thumbnail_generator.services.match_data_importer.file_match_data_importer import FileMatchDataImporter
+# League of Legends Thumbnail Generator
+# Copyright (C) 2026  Leonard Cohen
+# https://github.com/lenny131/lol-thumbnail-generator
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+########################################################################
+
+# Standard Library Imports
+
 from pathlib import Path
 import sys
+
+# Third-Party Library Imports
+
+from PySide6.QtCore import QObject, Slot#, Property, Signal
 from PySide6.QtGui import QGuiApplication
 from PySide6.QtQml import QQmlApplicationEngine
-from PySide6.QtCore import QObject, Slot, Property, Signal
+
+# Local Project Imports
+
+from lol_thumbnail_generator.models.match_results import MatchResults
+from lol_thumbnail_generator.services.data_dragon.data_dragon_fetcher import DataDragonFetcher
+from lol_thumbnail_generator.services.match_data_importer.file_match_data_importer import FileMatchDataImporter
+
+# Function Definitions
+
+def get_license_notice() -> str:
+    ''' Generates the license details of this project for display. '''
+
+    return """League of Legends Thumbnail Generator  Copyright (C) 2026  Leonard Cohen
+This program comes with ABSOLUTELY NO WARRANTY.
+This is free software, and you are welcome to redistribute it
+under certain conditions; see the LICENSE file for details.
+"""
+
+def get_match_summary(match_results: MatchResults) -> str:
+    ''' Generates a text summary of a match. '''
+
+    match_summary = f"""Match ID: {match_results.match_id}
+Version Number: {match_results.version_number}
+Blue Top: {match_results.blue_team.top.game_name}#{match_results.blue_team.top.tagline}: {match_results.blue_team.top.champion.value}
+Blue Jungle: {match_results.blue_team.jungle.game_name}#{match_results.blue_team.jungle.tagline}: {match_results.blue_team.jungle.champion.value}
+Blue Mid: {match_results.blue_team.mid.game_name}#{match_results.blue_team.mid.tagline}: {match_results.blue_team.mid.champion.value}
+Blue Bot: {match_results.blue_team.bot.game_name}#{match_results.blue_team.bot.tagline}: {match_results.blue_team.bot.champion.value}
+Blue Support: {match_results.blue_team.support.game_name}#{match_results.blue_team.support.tagline}: {match_results.blue_team.support.champion.value}
+Red Top: {match_results.red_team.top.game_name}#{match_results.red_team.top.tagline}: {match_results.red_team.top.champion.value}
+Red Jungle: {match_results.red_team.jungle.game_name}#{match_results.red_team.jungle.tagline}: {match_results.red_team.jungle.champion.value}
+Red Mid: {match_results.red_team.mid.game_name}#{match_results.red_team.mid.tagline}: {match_results.red_team.mid.champion.value}
+Red Bot: {match_results.red_team.bot.game_name}#{match_results.red_team.bot.tagline}: {match_results.red_team.bot.champion.value}
+Red Support: {match_results.red_team.support.game_name}#{match_results.red_team.support.tagline}: {match_results.red_team.support.champion.value}
+
+Results for {match_results.player.game_name}#{match_results.player.tagline}:
+Champion: {match_results.player.champion}
+Team: {match_results.player.team}
+Role: {match_results.player.role}
+KDA: {match_results.player.kills}/{match_results.player.deaths}/{match_results.player.assists}
+CS/min: {match_results.player.cs_per_min}
+Item 1: {match_results.player.item1.id}, {match_results.player.item1.value}
+Item 2: {match_results.player.item2.id}, {match_results.player.item2.value}
+Item 3: {match_results.player.item3.id}, {match_results.player.item3.value}
+Item 4: {match_results.player.item4.id}, {match_results.player.item4.value}
+Item 5: {match_results.player.item5.id}, {match_results.player.item5.value}
+Item 6: {match_results.player.item6.id}, {match_results.player.item6.value}
+Trinket: {match_results.player.trinket.id}, {match_results.player.trinket.value}
+Role Bound Item {match_results.player.role_bound_item.id}, {match_results.player.role_bound_item.value}
+Summoner Spell 1: {match_results.player.summoner_spell1.id}, {match_results.player.summoner_spell1.value}
+Summoner Spell 2: {match_results.player.summoner_spell2.id}, {match_results.player.summoner_spell2.value}
+Primary Rune Path: {match_results.player.primary_path}
+Keystone Rune: {match_results.player.keystone}
+Primary Rune 1: {match_results.player.primary_rune1}
+Primary Rune 2: {match_results.player.primary_rune2}
+Primary Rune 3: {match_results.player.primary_rune3}
+Secondary Rune Path: {match_results.player.secondary_path}
+Secondary Rune 1: {match_results.player.secondary_rune1}
+Secondary Rune 2: {match_results.player.secondary_rune2}
+Shard 1: {match_results.player.shard1}
+Shard 2: {match_results.player.shard2}
+Shard 3: {match_results.player.shard3}"""
+    return match_summary
+
+# Backend Class
 
 class Backend(QObject):
+    ''' This class contains app logic and can be used by QML frontend. '''
+
     def __init__(self):
+        ''' Initializes instance of Backend. '''
+
         super().__init__()
         self.match_results = None
         self.ddragon = DataDragonFetcher("https://ddragon.leagueoflegends.com/", f"{Path(__file__).resolve().parent}/ddragon_cache/")
 
+    @Slot(result=str)
+    def get_license_notice(self) -> str:
+        ''' Get the license details of this project for display. '''
+        return get_license_notice()
+    
     @Slot(str, str, str, str, result=str)
-    def get_match_results(self, api_key, match_id, game_name, tagline):
+    def get_match_results(self, api_key: str, match_id: str, game_name: str, tagline: str) -> str:
+        ''' Get match results.
+        
+        Retrieves the match results from Riot API for the specified match. Also identifies a specific
+        player in the match which will be useful when generating the thumbnail later. 
+        Currently imports from a file instead of Riot API.
+        The backend object will store match results.
+
+        Args:
+            api_key: Developer key required to access Riot API.
+            match_id: Id of the requested match. Must include region (ex: NA1_).
+            game_name: Player's name.
+            tagline: Player's tagline.
+
+        Returns:
+            A summary of the match which can be displayed in the app's ui.
+            Includes a list of all players and details about the requested player.
+
+        '''
+
+        # Get match results from Riot API (or from sample file for testing purposes).
+
         importer = FileMatchDataImporter(f"{Path(__file__).resolve().parent}/sample_match_data.json", game_name, tagline)
         self.match_results = importer.get_results()
+
+        # Set version number for Data Dragon based on which version of League this match was played.
+
         self.ddragon.set_version(self.match_results.version_number)
 
-        # Get item names
+        # Get item names from Data Dragon.
 
         self.match_results.player.item1.value = self.ddragon.get_item_name(self.match_results.player.item1.id)
         self.match_results.player.item2.value = self.ddragon.get_item_name(self.match_results.player.item2.id)
@@ -29,14 +147,23 @@ class Backend(QObject):
         self.match_results.player.trinket.value = self.ddragon.get_item_name(self.match_results.player.trinket.id)
         self.match_results.player.role_bound_item.value = self.ddragon.get_item_name(self.match_results.player.role_bound_item.id)
 
-        # Get summoner spell names
+        # Get summoner spell names from Data Dragon.
 
         self.match_results.player.summoner_spell1.value = self.ddragon.get_summoner_spell_name(self.match_results.player.summoner_spell1.id)
         self.match_results.player.summoner_spell2.value = self.ddragon.get_summoner_spell_name(self.match_results.player.summoner_spell2.id)
 
-        return self.match_results.get_match_summary()
+        return get_match_summary(self.match_results)
+
+# Startup Code
 
 if __name__ == "__main__":
+    
+    # Print the license to the terminal.
+
+    print(get_license_notice())
+
+    # Open the UI.
+
     app = QGuiApplication(sys.argv)
     engine = QQmlApplicationEngine()
     backend = Backend()

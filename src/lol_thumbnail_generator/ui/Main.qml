@@ -15,6 +15,9 @@ Window {
     ColumnLayout {
         //anchors.fill:  parent
         Text {
+            text: backend.get_license_notice()
+        }
+        Text {
             text: "Enter input values:"
         }
         RowLayout{
