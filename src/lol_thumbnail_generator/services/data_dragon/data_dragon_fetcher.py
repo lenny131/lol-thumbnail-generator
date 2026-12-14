@@ -100,7 +100,7 @@ class DataDragonFetcher:
             champion_data = self._read_json_file(champ_file_path)
             for skin in champion_data["data"][champion_details.id]["skins"]:
                 if "parentSkin" not in skin:
-                    champion_details.skins[skin["num"]] = Asset(skin["num"], skin["name"], f"cdn/img/champion/centered/{champion_details.id}_{skin["num"]}.jpg")
+                    champion_details.skins[str(skin["num"])] = Asset(str(skin["num"]), skin["name"], f"cdn/img/champion/centered/{champion_details.id}_{skin["num"]}.jpg")
 
         return champion_details
 
