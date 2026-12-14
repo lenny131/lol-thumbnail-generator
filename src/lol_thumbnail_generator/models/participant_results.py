@@ -22,38 +22,39 @@ from dataclasses import dataclass
 
 # Local Project Imports
 
-from lol_thumbnail_generator.models.id_value import IdValue
+from lol_thumbnail_generator.models.asset import Asset
+from lol_thumbnail_generator.models.champion import Champion
 
 @dataclass
 class ParticipantResults:
     ''' Stores participant (player) results. '''
     game_name:str
     tagline:str
-    champion: IdValue
+    champion: Champion
     team: str
     role: str
     kills: int
     deaths: int
     assists: int
-    item1: IdValue
-    item2: IdValue
-    item3: IdValue
-    item4: IdValue
-    item5: IdValue
-    item6: IdValue
-    trinket: IdValue
-    role_bound_item: IdValue
+    item1: Asset
+    item2: Asset
+    item3: Asset
+    item4: Asset
+    item5: Asset
+    item6: Asset
+    trinket: Asset
+    role_bound_item: Asset
     cs_per_min: float
-    summoner_spell1: IdValue
-    summoner_spell2: IdValue
-    primary_path: IdValue
-    keystone: IdValue
-    primary_rune1: IdValue
-    primary_rune2: IdValue
-    primary_rune3: IdValue
-    secondary_path: IdValue
-    secondary_rune1: IdValue
-    secondary_rune2: IdValue
-    shard1: IdValue
-    shard2: IdValue
-    shard3: IdValue
+    summoner_spell1: Asset
+    summoner_spell2: Asset
+    primary_path: Asset
+    keystone: Asset
+    primary_rune1: Asset
+    primary_rune2: Asset
+    primary_rune3: Asset
+    secondary_path: Asset
+    secondary_rune1: Asset
+    secondary_rune2: Asset
+    shard1: Asset
+    shard2: Asset
+    shard3: Asset

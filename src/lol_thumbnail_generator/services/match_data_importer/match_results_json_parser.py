@@ -22,7 +22,8 @@ from typing import Any
 
 # Local Project Imports
 
-from lol_thumbnail_generator.models.id_value import IdValue
+from lol_thumbnail_generator.models.asset import Asset
+from lol_thumbnail_generator.models.champion import Champion
 from lol_thumbnail_generator.models.match_results import MatchResults
 from lol_thumbnail_generator.models.participant_results import ParticipantResults
 from lol_thumbnail_generator.models.team_results import TeamResults
@@ -99,18 +100,18 @@ class MatchResultsJsonParser:
             duration_minutes = self._data["info"]["gameDuration"] / 60
             cs_per_min = total_cs / duration_minutes
             
-            newParticipant = ParticipantResults(participant["riotIdGameName"], participant["riotIdTagline"], IdValue(participant["championId"], participant["championName"]),
+            newParticipant = ParticipantResults(participant["riotIdGameName"], participant["riotIdTagline"], Champion(participant["championId"], "", "", ""),
                                                 team, role, participant["kills"], participant["deaths"], participant["assists"],
-                                                IdValue(participant["item0"], ""), IdValue(participant["item1"], ""), IdValue(participant["item2"], ""),
-                                                IdValue(participant["item3"], ""), IdValue(participant["item4"], ""), IdValue(participant["item5"], ""),
-                                                IdValue(participant["item6"], ""), IdValue(participant["roleBoundItem"], ""),
-                                                cs_per_min, IdValue(participant["summoner1Id"], ""), IdValue(participant["summoner2Id"], ""),
-                                                IdValue(participant["perks"]["styles"][0]["style"], ""), IdValue(participant["perks"]["styles"][0]["selections"][0]["perk"], ""),
-                                                IdValue(participant["perks"]["styles"][0]["selections"][1]["perk"], ""), IdValue(participant["perks"]["styles"][0]["selections"][2]["perk"], ""),
-                                                IdValue(participant["perks"]["styles"][0]["selections"][3]["perk"], ""), IdValue(participant["perks"]["styles"][1]["style"], ""),
-                                                IdValue(participant["perks"]["styles"][1]["selections"][0]["perk"], ""), IdValue(participant["perks"]["styles"][1]["selections"][1]["perk"], ""),
-                                                IdValue(participant["perks"]["statPerks"]["offense"], ""), IdValue(participant["perks"]["statPerks"]["flex"], ""),
-                                                IdValue(participant["perks"]["statPerks"]["defense"], "")) 
+                                                Asset(participant["item0"], "", ""), Asset(participant["item1"], "", ""), Asset(participant["item2"], "", ""),
+                                                Asset(participant["item3"], "", ""), Asset(participant["item4"], "", ""), Asset(participant["item5"], "", ""),
+                                                Asset(participant["item6"], "", ""), Asset(participant["roleBoundItem"], "", ""),
+                                                cs_per_min, Asset(participant["summoner1Id"], "", ""), Asset(participant["summoner2Id"], "", ""),
+                                                Asset(participant["perks"]["styles"][0]["style"], "", ""), Asset(participant["perks"]["styles"][0]["selections"][0]["perk"], "", ""),
+                                                Asset(participant["perks"]["styles"][0]["selections"][1]["perk"], "", ""), Asset(participant["perks"]["styles"][0]["selections"][2]["perk"], "", ""),
+                                                Asset(participant["perks"]["styles"][0]["selections"][3]["perk"], "", ""), Asset(participant["perks"]["styles"][1]["style"], "", ""),
+                                                Asset(participant["perks"]["styles"][1]["selections"][0]["perk"], "", ""), Asset(participant["perks"]["styles"][1]["selections"][1]["perk"], "", ""),
+                                                Asset(participant["perks"]["statPerks"]["offense"], "", ""), Asset(participant["perks"]["statPerks"]["flex"], "", ""),
+                                                Asset(participant["perks"]["statPerks"]["defense"], "", "")) 
 
             if (newParticipant.game_name == self.player_name and newParticipant.tagline == self.player_tagline):
                 player = newParticipant

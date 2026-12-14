@@ -18,10 +18,18 @@
 
 # Standard Library Imports
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+
+# Local Project Imports
+
+from lol_thumbnail_generator.models.asset import Asset
 
 @dataclass
-class IdValue:
-    ''' Simple data class which stores an id and associated value. '''
+class Champion:
+    ''' Stores data for a single champion, including id, name, and a list of available skins. '''
+
+    key: str
     id: str
-    value: str
+    name: str
+    icon_path: str
+    skins: dict[str, Asset] = field(default_factory=dict[str, Asset])

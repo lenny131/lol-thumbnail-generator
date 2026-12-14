@@ -49,33 +49,33 @@ def get_match_summary(match_results: MatchResults) -> str:
 
     match_summary = f"""Match ID: {match_results.match_id}
 Version Number: {match_results.version_number}
-Blue Top: {match_results.blue_team.top.game_name}#{match_results.blue_team.top.tagline}: {match_results.blue_team.top.champion.value}
-Blue Jungle: {match_results.blue_team.jungle.game_name}#{match_results.blue_team.jungle.tagline}: {match_results.blue_team.jungle.champion.value}
-Blue Mid: {match_results.blue_team.mid.game_name}#{match_results.blue_team.mid.tagline}: {match_results.blue_team.mid.champion.value}
-Blue Bot: {match_results.blue_team.bot.game_name}#{match_results.blue_team.bot.tagline}: {match_results.blue_team.bot.champion.value}
-Blue Support: {match_results.blue_team.support.game_name}#{match_results.blue_team.support.tagline}: {match_results.blue_team.support.champion.value}
-Red Top: {match_results.red_team.top.game_name}#{match_results.red_team.top.tagline}: {match_results.red_team.top.champion.value}
-Red Jungle: {match_results.red_team.jungle.game_name}#{match_results.red_team.jungle.tagline}: {match_results.red_team.jungle.champion.value}
-Red Mid: {match_results.red_team.mid.game_name}#{match_results.red_team.mid.tagline}: {match_results.red_team.mid.champion.value}
-Red Bot: {match_results.red_team.bot.game_name}#{match_results.red_team.bot.tagline}: {match_results.red_team.bot.champion.value}
-Red Support: {match_results.red_team.support.game_name}#{match_results.red_team.support.tagline}: {match_results.red_team.support.champion.value}
+Blue Top: {match_results.blue_team.top.game_name}#{match_results.blue_team.top.tagline}: {match_results.blue_team.top.champion.name}
+Blue Jungle: {match_results.blue_team.jungle.game_name}#{match_results.blue_team.jungle.tagline}: {match_results.blue_team.jungle.champion.name}
+Blue Mid: {match_results.blue_team.mid.game_name}#{match_results.blue_team.mid.tagline}: {match_results.blue_team.mid.champion.name}
+Blue Bot: {match_results.blue_team.bot.game_name}#{match_results.blue_team.bot.tagline}: {match_results.blue_team.bot.champion.name}
+Blue Support: {match_results.blue_team.support.game_name}#{match_results.blue_team.support.tagline}: {match_results.blue_team.support.champion.name}
+Red Top: {match_results.red_team.top.game_name}#{match_results.red_team.top.tagline}: {match_results.red_team.top.champion.name}
+Red Jungle: {match_results.red_team.jungle.game_name}#{match_results.red_team.jungle.tagline}: {match_results.red_team.jungle.champion.name}
+Red Mid: {match_results.red_team.mid.game_name}#{match_results.red_team.mid.tagline}: {match_results.red_team.mid.champion.name}
+Red Bot: {match_results.red_team.bot.game_name}#{match_results.red_team.bot.tagline}: {match_results.red_team.bot.champion.name}
+Red Support: {match_results.red_team.support.game_name}#{match_results.red_team.support.tagline}: {match_results.red_team.support.champion.name}
 
 Results for {match_results.player.game_name}#{match_results.player.tagline}:
-Champion: {match_results.player.champion}
+Champion: {match_results.player.champion.key}, {match_results.player.champion.name}, {match_results.player.champion.icon_path}
 Team: {match_results.player.team}
 Role: {match_results.player.role}
 KDA: {match_results.player.kills}/{match_results.player.deaths}/{match_results.player.assists}
 CS/min: {match_results.player.cs_per_min}
-Item 1: {match_results.player.item1.id}, {match_results.player.item1.value}
-Item 2: {match_results.player.item2.id}, {match_results.player.item2.value}
-Item 3: {match_results.player.item3.id}, {match_results.player.item3.value}
-Item 4: {match_results.player.item4.id}, {match_results.player.item4.value}
-Item 5: {match_results.player.item5.id}, {match_results.player.item5.value}
-Item 6: {match_results.player.item6.id}, {match_results.player.item6.value}
-Trinket: {match_results.player.trinket.id}, {match_results.player.trinket.value}
-Role Bound Item {match_results.player.role_bound_item.id}, {match_results.player.role_bound_item.value}
-Summoner Spell 1: {match_results.player.summoner_spell1.id}, {match_results.player.summoner_spell1.value}
-Summoner Spell 2: {match_results.player.summoner_spell2.id}, {match_results.player.summoner_spell2.value}
+Item 1: {match_results.player.item1.id}, {match_results.player.item1.value}, {match_results.player.item1.icon_path}
+Item 2: {match_results.player.item2.id}, {match_results.player.item2.value}, {match_results.player.item2.icon_path}
+Item 3: {match_results.player.item3.id}, {match_results.player.item3.value}, {match_results.player.item3.icon_path}
+Item 4: {match_results.player.item4.id}, {match_results.player.item4.value}, {match_results.player.item4.icon_path}
+Item 5: {match_results.player.item5.id}, {match_results.player.item5.value}, {match_results.player.item5.icon_path}
+Item 6: {match_results.player.item6.id}, {match_results.player.item6.value}, {match_results.player.item6.icon_path}
+Trinket: {match_results.player.trinket.id}, {match_results.player.trinket.value}, {match_results.player.trinket.icon_path}
+Role Bound Item {match_results.player.role_bound_item.id}, {match_results.player.role_bound_item.value}, {match_results.player.role_bound_item.icon_path}
+Summoner Spell 1: {match_results.player.summoner_spell1.id}, {match_results.player.summoner_spell1.value}, {match_results.player.summoner_spell1.icon_path}
+Summoner Spell 2: {match_results.player.summoner_spell2.id}, {match_results.player.summoner_spell2.value}, {match_results.player.summoner_spell2.icon_path}
 Primary Rune Path: {match_results.player.primary_path}
 Keystone Rune: {match_results.player.keystone}
 Primary Rune 1: {match_results.player.primary_rune1}
@@ -136,21 +136,51 @@ class Backend(QObject):
 
         self.ddragon.set_version(self.match_results.version_number)
 
-        # Get item names from Data Dragon.
+        # Get champion details from Data Dragon
 
-        self.match_results.player.item1.value = self.ddragon.get_item_name(self.match_results.player.item1.id)
-        self.match_results.player.item2.value = self.ddragon.get_item_name(self.match_results.player.item2.id)
-        self.match_results.player.item3.value = self.ddragon.get_item_name(self.match_results.player.item3.id)
-        self.match_results.player.item4.value = self.ddragon.get_item_name(self.match_results.player.item4.id)
-        self.match_results.player.item5.value = self.ddragon.get_item_name(self.match_results.player.item5.id)
-        self.match_results.player.item6.value = self.ddragon.get_item_name(self.match_results.player.item6.id)
-        self.match_results.player.trinket.value = self.ddragon.get_item_name(self.match_results.player.trinket.id)
-        self.match_results.player.role_bound_item.value = self.ddragon.get_item_name(self.match_results.player.role_bound_item.id)
+        self.match_results.blue_team.top.champion = self.ddragon.get_champion_details(self.match_results.blue_team.top.champion.key)
+        self.match_results.blue_team.jungle.champion = self.ddragon.get_champion_details(self.match_results.blue_team.jungle.champion.key)
+        self.match_results.blue_team.mid.champion = self.ddragon.get_champion_details(self.match_results.blue_team.mid.champion.key)
+        self.match_results.blue_team.bot.champion = self.ddragon.get_champion_details(self.match_results.blue_team.bot.champion.key)
+        self.match_results.blue_team.support.champion = self.ddragon.get_champion_details(self.match_results.blue_team.support.champion.key)
+        self.match_results.red_team.top.champion = self.ddragon.get_champion_details(self.match_results.red_team.top.champion.key)
+        self.match_results.red_team.jungle.champion = self.ddragon.get_champion_details(self.match_results.red_team.jungle.champion.key)
+        self.match_results.red_team.mid.champion = self.ddragon.get_champion_details(self.match_results.red_team.mid.champion.key)
+        self.match_results.red_team.bot.champion = self.ddragon.get_champion_details(self.match_results.red_team.bot.champion.key)
+        self.match_results.red_team.support.champion = self.ddragon.get_champion_details(self.match_results.red_team.support.champion.key)
 
-        # Get summoner spell names from Data Dragon.
+        for skin in self.match_results.player.champion.skins.values():
+            print(skin)
 
-        self.match_results.player.summoner_spell1.value = self.ddragon.get_summoner_spell_name(self.match_results.player.summoner_spell1.id)
-        self.match_results.player.summoner_spell2.value = self.ddragon.get_summoner_spell_name(self.match_results.player.summoner_spell2.id)
+        # Get item details from Data Dragon.
+
+        self.match_results.player.item1 = self.ddragon.get_item_details(self.match_results.player.item1.id)
+        self.match_results.player.item2 = self.ddragon.get_item_details(self.match_results.player.item2.id)
+        self.match_results.player.item3 = self.ddragon.get_item_details(self.match_results.player.item3.id)
+        self.match_results.player.item4 = self.ddragon.get_item_details(self.match_results.player.item4.id)
+        self.match_results.player.item5 = self.ddragon.get_item_details(self.match_results.player.item5.id)
+        self.match_results.player.item6 = self.ddragon.get_item_details(self.match_results.player.item6.id)
+        self.match_results.player.trinket = self.ddragon.get_item_details(self.match_results.player.trinket.id)
+        self.match_results.player.role_bound_item = self.ddragon.get_item_details(self.match_results.player.role_bound_item.id)
+
+        # Get summoner spell details from Data Dragon.
+
+        self.match_results.player.summoner_spell1 = self.ddragon.get_summoner_spell_details(self.match_results.player.summoner_spell1.id)
+        self.match_results.player.summoner_spell2 = self.ddragon.get_summoner_spell_details(self.match_results.player.summoner_spell2.id)
+
+        # Get rune details from Data Dragon
+
+        self.match_results.player.primary_path = self.ddragon.get_rune_details(self.match_results.player.primary_path.id)
+        self.match_results.player.keystone = self.ddragon.get_rune_details(self.match_results.player.keystone.id)
+        self.match_results.player.primary_rune1 = self.ddragon.get_rune_details(self.match_results.player.primary_rune1.id)
+        self.match_results.player.primary_rune2 = self.ddragon.get_rune_details(self.match_results.player.primary_rune2.id)
+        self.match_results.player.primary_rune3 = self.ddragon.get_rune_details(self.match_results.player.primary_rune3.id)
+        self.match_results.player.secondary_path = self.ddragon.get_rune_details(self.match_results.player.secondary_path.id)
+        self.match_results.player.secondary_rune1 = self.ddragon.get_rune_details(self.match_results.player.secondary_rune1.id)
+        self.match_results.player.secondary_rune2 = self.ddragon.get_rune_details(self.match_results.player.secondary_rune2.id)
+        self.match_results.player.shard1 = self.ddragon.get_rune_details(self.match_results.player.shard1.id)
+        self.match_results.player.shard2 = self.ddragon.get_rune_details(self.match_results.player.shard2.id)
+        self.match_results.player.shard3 = self.ddragon.get_rune_details(self.match_results.player.shard3.id)
 
         return get_match_summary(self.match_results)
 
