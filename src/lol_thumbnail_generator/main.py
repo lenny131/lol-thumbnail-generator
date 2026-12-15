@@ -33,6 +33,7 @@ from PySide6.QtQml import QQmlApplicationEngine
 from lol_thumbnail_generator.models.match_results import MatchResults
 from lol_thumbnail_generator.services.data_dragon.data_dragon_fetcher import DataDragonFetcher
 from lol_thumbnail_generator.services.match_data_importer.file_match_data_importer import FileMatchDataImporter
+from lol_thumbnail_generator.services.thumbnail_generator.thumbnail_generator import ThumbnailGenerator
 
 os.environ["QT_QUICK_CONTROLS_STYLE"] = "Basic"
 
@@ -103,7 +104,7 @@ class Backend(QObject):
         super().__init__()
         self.match_results = None
         self.ddragon = DataDragonFetcher("https://ddragon.leagueoflegends.com/", f"{Path(__file__).resolve().parent}/ddragon_cache/")
-        self.selectedSkin = None
+        self.selected_skin = None
 
     @Slot(result=str)
     def get_license_notice(self) -> str:
@@ -153,10 +154,7 @@ class Backend(QObject):
         self.match_results.red_team.bot.champion = self.ddragon.get_champion_details(self.match_results.red_team.bot.champion.key)
         self.match_results.red_team.support.champion = self.ddragon.get_champion_details(self.match_results.red_team.support.champion.key)
 
-        self.selectedSkin = self.match_results.player.champion.skins["0"]
-
-        #for skin in self.match_results.player.champion.skins.values():
-        #    print(skin)
+        self.selected_skin = self.match_results.player.champion.skins["0"]
 
         # Get item details from Data Dragon.
 
@@ -200,11 +198,19 @@ class Backend(QObject):
     @Slot(str)
     def select_skin(self, skin_id: str):
         if self.match_results is not None:
-            self.selectedSkin = self.match_results.player.champion.skins[skin_id]
+            self.selected_skin = self.match_results.player.champion.skins[skin_id]
 
     @Slot()
     def generate_image(self):
-        print(self.selectedSkin)
+        if self.match_results is None:
+            raise RuntimeError("Can't generate thumbnail before getting match results.")
+        
+        if self.selected_skin is None:
+            raise RuntimeError("Can't generate thumbnail before selecting skin.")
+        
+        generator = ThumbnailGenerator(self.ddragon, f"{Path(__file__).resolve().parent}/assets/images/")
+        thumbnail = generator.generate_thumbnail(self.match_results, self.selected_skin)
+        thumbnail.show()
 
 
 # Startup Code
