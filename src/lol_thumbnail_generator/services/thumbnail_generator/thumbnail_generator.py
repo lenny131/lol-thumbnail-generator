@@ -178,31 +178,153 @@ class ThumbnailGenerator:
         self._draw_text(thumbnail, stat_line_left + 600, stat_line_top, "CS/min:", 72, "yellow")
         self._draw_text(thumbnail, stat_line_left + 900, stat_line_top, cs, 72, "white")
 
+        # Add team icons
+
+        team_icon_width = 100
+        team_icon_height = 100
+        team_icons_top = stat_line_top + 100
+
+        if match_results.player.team == "Blue":
+            blue_team_icons_left = thumbnail_width - stats_background_width + left_padding
+            red_team_icons_left = thumbnail_width - right_padding - team_icon_width
+        else:
+            red_team_icons_left = thumbnail_width - stats_background_width + left_padding
+            blue_team_icons_left = thumbnail_width - right_padding - team_icon_width
+
+        blue_top = self._generate_icon_with_border(match_results.blue_team.top.champion.icon_path,
+                                                   team_icon_width, team_icon_height, 4, border_color="blue")
+        thumbnail.alpha_composite(blue_top, (blue_team_icons_left, team_icons_top))
+
+        blue_jungle = self._generate_icon_with_border(match_results.blue_team.jungle.champion.icon_path,
+                                                    team_icon_width, team_icon_height, 4, border_color="blue")
+        thumbnail.alpha_composite(blue_jungle, (blue_team_icons_left, team_icons_top + team_icon_height))
+
+        blue_mid = self._generate_icon_with_border(match_results.blue_team.mid.champion.icon_path,
+                                                    team_icon_width, team_icon_height, 4, border_color="blue")
+        thumbnail.alpha_composite(blue_mid, (blue_team_icons_left, team_icons_top + (team_icon_height * 2)))
+
+        blue_bot = self._generate_icon_with_border(match_results.blue_team.bot.champion.icon_path,
+                                                    team_icon_width, team_icon_height, 4, border_color="blue")
+        thumbnail.alpha_composite(blue_bot, (blue_team_icons_left, team_icons_top + (team_icon_height * 3)))
+
+        blue_support = self._generate_icon_with_border(match_results.blue_team.support.champion.icon_path,
+                                                    team_icon_width, team_icon_height, 4, border_color="blue")
+        thumbnail.alpha_composite(blue_support, (blue_team_icons_left, team_icons_top + (team_icon_height * 4)))
+
+        red_top = self._generate_icon_with_border(match_results.red_team.top.champion.icon_path,
+                                                    team_icon_width, team_icon_height, 4, border_color="red")
+        thumbnail.alpha_composite(red_top, (red_team_icons_left, team_icons_top))
+
+        red_jungle = self._generate_icon_with_border(match_results.red_team.jungle.champion.icon_path,
+                                                    team_icon_width, team_icon_height, 4, border_color="red")
+        thumbnail.alpha_composite(red_jungle, (red_team_icons_left, team_icons_top + team_icon_height))
+
+        red_mid = self._generate_icon_with_border(match_results.red_team.mid.champion.icon_path,
+                                                    team_icon_width, team_icon_height, 4, border_color="red")
+        thumbnail.alpha_composite(red_mid, (red_team_icons_left, team_icons_top+ (team_icon_height * 2)))
+
+        red_bot = self._generate_icon_with_border(match_results.red_team.bot.champion.icon_path,
+                                                    team_icon_width, team_icon_height, 4, border_color="red")
+        thumbnail.alpha_composite(red_bot, (red_team_icons_left, team_icons_top+ (team_icon_height * 3)))
+
+        red_support = self._generate_icon_with_border(match_results.red_team.support.champion.icon_path,
+                                                    team_icon_width, team_icon_height, 4, border_color="red")
+        thumbnail.alpha_composite(red_support, (red_team_icons_left, team_icons_top+ (team_icon_height * 4)))
+
         # Add Items
 
         items_top = stat_line_top + 100
-        items_left = thumbnail_width - stats_background_width + left_padding + 50
+        items_left = thumbnail_width - stats_background_width + left_padding + 150
         item_width = 180
         item_height = 180
         item_border = 4
 
         item1 = self._generate_icon_with_border(match_results.player.item1.icon_path, item_width, item_height, item_border)
-        thumbnail.paste(item1, (items_left, items_top))
+        thumbnail.alpha_composite(item1, (items_left, items_top))
 
         item2 = self._generate_icon_with_border(match_results.player.item2.icon_path, item_width, item_height, item_border)
-        thumbnail.paste(item2, (items_left + item_width, items_top))
+        thumbnail.alpha_composite(item2, (items_left + item_width, items_top))
 
         item3 = self._generate_icon_with_border(match_results.player.item3.icon_path, item_width, item_height, item_border)
-        thumbnail.paste(item3, (items_left + item_width * 2, items_top))
+        thumbnail.alpha_composite(item3, (items_left + item_width * 2, items_top))
 
         item4 = self._generate_icon_with_border(match_results.player.item4.icon_path, item_width, item_height, item_border)
-        thumbnail.paste(item4, (items_left, items_top + item_height))
+        thumbnail.alpha_composite(item4, (items_left, items_top + item_height))
 
         item5 = self._generate_icon_with_border(match_results.player.item5.icon_path, item_width, item_height, item_border)
-        thumbnail.paste(item5, (items_left + item_width, items_top + item_height))
+        thumbnail.alpha_composite(item5, (items_left + item_width, items_top + item_height))
 
         item6 = self._generate_icon_with_border(match_results.player.item6.icon_path, item_width, item_height, item_border)
-        thumbnail.paste(item6, (items_left + item_width * 2, items_top + item_height))
+        thumbnail.alpha_composite(item6, (items_left + item_width * 2, items_top + item_height))
+
+        # Add summoner spells
+
+        summoner_spell_width = 100
+        summoner_spell_height = 100
+        summoner_spells_top = items_top + (item_height * 2) + 40
+        summoner_spells_left = int(thumbnail_width - stats_background_width + left_padding + 150 + (item_width / 2) - (summoner_spell_width / 2))
+        summoner_spell_border = 2
+
+        summoner_spell1 = self._generate_icon_with_border(match_results.player.summoner_spell1.icon_path, summoner_spell_width,
+                                                          summoner_spell_height, summoner_spell_border, True)
+        thumbnail.alpha_composite(summoner_spell1, (summoner_spells_left, summoner_spells_top))
+
+        summoner_spell2 = self._generate_icon_with_border(match_results.player.summoner_spell2.icon_path, summoner_spell_width,
+                                                            summoner_spell_height, summoner_spell_border, True)
+        thumbnail.alpha_composite(summoner_spell2, (summoner_spells_left + item_width, summoner_spells_top))
+
+        # Add role quest item (for bot lane only)
+
+        if match_results.player.role == "Bot":
+            role_quest_item = self._generate_icon_with_border(match_results.player.role_bound_item.icon_path, summoner_spell_width,
+                                                                summoner_spell_height, summoner_spell_border)
+            thumbnail.alpha_composite(role_quest_item, (summoner_spells_left + (item_width * 2), summoner_spells_top))
+
+        # Add runes
+
+        runes_top = stat_line_top + 100
+        runes_left = items_left + (item_width * 3) + 60
+        rune_width = 100
+        rune_height = 100
+        rune_border = 2
+
+        keystone_rune = self._generate_icon_with_border(match_results.player.keystone.icon_path, rune_width, rune_height, rune_border, True)
+        thumbnail.alpha_composite(keystone_rune, (runes_left, runes_top))
+        
+        primary_rune1 = self._generate_icon_with_border(match_results.player.primary_rune1.icon_path, rune_width, rune_height, rune_border, True)
+        thumbnail.alpha_composite(primary_rune1, (runes_left, runes_top + rune_height + 10))
+
+        primary_rune2 = self._generate_icon_with_border(match_results.player.primary_rune2.icon_path, rune_width, rune_height, rune_border, True)
+        thumbnail.alpha_composite(primary_rune2, (runes_left, runes_top + (rune_height + 10) * 2))
+
+        primary_rune3 = self._generate_icon_with_border(match_results.player.primary_rune3.icon_path, rune_width, rune_height, rune_border, True)
+        thumbnail.alpha_composite(primary_rune3, (runes_left, runes_top + (rune_height + 10) * 3))
+
+        secondary_path = self._generate_icon_with_border(match_results.player.secondary_path.icon_path, rune_width, rune_height, rune_border, True)
+        thumbnail.alpha_composite(secondary_path, (runes_left + rune_width + 70, runes_top))
+        
+        secondary_rune1 = self._generate_icon_with_border(match_results.player.secondary_rune1.icon_path, rune_width, rune_height, rune_border, True)
+        thumbnail.alpha_composite(secondary_rune1, (runes_left + rune_width + 70, runes_top + rune_height + 10 + int(rune_height / 4)))
+
+        secondary_rune2 = self._generate_icon_with_border(match_results.player.secondary_rune2.icon_path, rune_width, rune_height, rune_border, True)
+        thumbnail.alpha_composite(secondary_rune2, (runes_left + rune_width + 70, runes_top + (rune_height + 10) * 2 + int(rune_height / 2)))
+
+        # Add rune shards
+
+        rune_shard_width = 50
+        rune_shard_height = 50
+        rune_shards_top = thumbnail_height - rune_shard_height - 40
+        rune_shards_left = runes_left + 25
+        rune_shard_border = 2
+
+        rune_shard1 = self._generate_icon_with_border(match_results.player.shard1.icon_path, rune_shard_width, rune_shard_height, rune_shard_border, True)
+        thumbnail.alpha_composite(rune_shard1, (rune_shards_left, rune_shards_top))
+
+        rune_shard2 = self._generate_icon_with_border(match_results.player.shard2.icon_path, rune_shard_width, rune_shard_height, rune_shard_border, True)
+        thumbnail.alpha_composite(rune_shard2, (rune_shards_left + rune_shard_width + 35, rune_shards_top))
+
+        rune_shard3 = self._generate_icon_with_border(match_results.player.shard3.icon_path, rune_shard_width, rune_shard_height, rune_shard_border, True)
+        thumbnail.alpha_composite(rune_shard3, (rune_shards_left + (rune_shard_width + 35) * 2, rune_shards_top))
         
         # Return completed thumbnail object
 
@@ -267,7 +389,7 @@ class ThumbnailGenerator:
         else:
             draw_text.text((x, y), text, font=font, fill=color)
 
-    def _generate_icon_with_border(self, icon_path: str, width: int, height: int, border_size: int) -> Image.Image:
+    def _generate_icon_with_border(self, icon_path: str, width: int, height: int, border_size: int, is_circle: bool = False, border_color: str = "white") -> Image.Image:
         ''' Generate icon with border from provided image path.
 
         Image will be downloaded from Data Dragon if necessary.
@@ -277,8 +399,24 @@ class ThumbnailGenerator:
             width: Icon width
             height: Icon height
             border_size: Size of border to add
+            is_circle: Icon is circle instead of square
         '''
-        icon = Image.open(self._ddragon.get_file(icon_path)).resize((width, height)) # type: ignore[reportUnknownMemberType]
+
+        icon = Image.new("RGBA", (width, height))
+        icon_contents = Image.open(self._ddragon.get_file(icon_path)).resize((width, height)) # type: ignore[reportUnknownMemberType]        
         icon_draw = ImageDraw.Draw(icon)
-        icon_draw.rectangle([(0, 0), (width - 1, height - 1)], outline="white", width = border_size)
+
+        if is_circle:
+            mask = Image.new("L", (width, height), 0)
+            mask_draw = ImageDraw.Draw(mask)
+            mask_draw.ellipse((0, 0, width, height), fill=255)
+            icon.paste(icon_contents, (0, 0), mask)
+            if border_size > 0:
+                icon_draw.ellipse((0, 0, width, height), outline=border_color, width=border_size)
+        else:
+            icon.paste(icon_contents, (0, 0))
+            icon_draw = ImageDraw.Draw(icon)
+            if border_size > 0:
+                icon_draw.rectangle([(0, 0), (width - 1, height - 1)], outline=border_color, width=border_size)
+        
         return icon
