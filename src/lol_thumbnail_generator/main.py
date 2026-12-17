@@ -24,7 +24,7 @@ import sys
 
 # Third-Party Library Imports
 
-from PySide6.QtCore import QObject, Slot#, Property, Signal
+from PySide6.QtCore import QObject, Slot, QUrl
 from PySide6.QtGui import QGuiApplication
 from PySide6.QtQml import QQmlApplicationEngine
 
@@ -32,7 +32,8 @@ from PySide6.QtQml import QQmlApplicationEngine
 
 from lol_thumbnail_generator.models.match_results import MatchResults
 from lol_thumbnail_generator.services.data_dragon.data_dragon_fetcher import DataDragonFetcher
-from lol_thumbnail_generator.services.match_data_importer.file_match_data_importer import FileMatchDataImporter
+#from lol_thumbnail_generator.services.match_data_importer.file_match_data_importer import FileMatchDataImporter
+from lol_thumbnail_generator.services.match_data_importer.riot_api_match_data_importer import RiotApiMatchDataImporter
 from lol_thumbnail_generator.services.thumbnail_generator.thumbnail_generator import ThumbnailGenerator
 
 os.environ["QT_QUICK_CONTROLS_STYLE"] = "Basic"
@@ -134,7 +135,8 @@ class Backend(QObject):
 
         # Get match results from Riot API (or from sample file for testing purposes).
 
-        importer = FileMatchDataImporter(f"{Path(__file__).resolve().parent}/sample_match_data.json", game_name, tagline)
+        #importer = FileMatchDataImporter(f"{Path(__file__).resolve().parent}/assets/sample_data/sample_match_data.json", game_name, tagline)
+        importer = RiotApiMatchDataImporter("https://americas.api.riotgames.com", api_key, match_id, game_name, tagline)
         self.match_results = importer.get_results()
 
         # Set version number for Data Dragon based on which version of League this match was played.
@@ -201,7 +203,8 @@ class Backend(QObject):
             self.selected_skin = self.match_results.player.champion.skins[skin_id]
 
     @Slot()
-    def generate_image(self):
+    @Slot(QUrl)
+    def generate_image(self, save_path: QUrl | None = None):
         if self.match_results is None:
             raise RuntimeError("Can't generate thumbnail before getting match results.")
         
@@ -210,7 +213,11 @@ class Backend(QObject):
         
         generator = ThumbnailGenerator(self.ddragon, f"{Path(__file__).resolve().parent}/assets/images/")
         thumbnail = generator.generate_thumbnail(self.match_results, self.selected_skin)
-        thumbnail.show()
+
+        if save_path is None:
+            thumbnail.show()
+        else:
+            thumbnail.save(save_path.toLocalFile())
 
 
 # Startup Code

@@ -88,7 +88,7 @@ class MatchResultsJsonParser:
                 case "BOTTOM":
                     role = "Bot"
                 case "UTILITY":
-                    role = "Utility"
+                    role = "Support"
                 case _:
                     raise RuntimeError(f"Couldn't parse role: {participant["teamPosition"]}") # This should never happen.
 

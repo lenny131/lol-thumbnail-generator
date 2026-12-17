@@ -403,7 +403,10 @@ class ThumbnailGenerator:
         '''
 
         icon = Image.new("RGBA", (width, height))
-        icon_contents = Image.open(self._ddragon.get_file(icon_path)).resize((width, height)) # type: ignore[reportUnknownMemberType]        
+        if icon_path != "":
+            icon_contents = Image.open(self._ddragon.get_file(icon_path)).resize((width, height)) # type: ignore[reportUnknownMemberType]   
+        else:
+            icon_contents = Image.new("RGBA", (width, height), (0, 0, 0, 0))     
         icon_draw = ImageDraw.Draw(icon)
 
         if is_circle:

@@ -64,6 +64,11 @@ class DataDragonFetcher:
         for version_number in versions:
             version_split = version_number.split(".")
             if len(version_split) > 2 and match_version_split[0] == version_split[0] and match_version_split[1] == version_split[1]:
+                if self._version_number != version_number:
+                    self._champions = None
+                    self._items = None
+                    self._summoner_spells = None
+                    self._runes = None
                 self._version_number = version_number
                 return
 
@@ -115,19 +120,24 @@ class DataDragonFetcher:
             RuntimeError: Version number hasn't been previously set.
             ValueError: Item Id is not found.
         '''
-        if self._version_number == "":
-            raise RuntimeError("Version number hasn't been set; can't get items from Data Dragon.")
 
-        if self._items is None:
-            file_path = f"cdn/{self._version_number}/data/en_US/item.json"
-            self.get_file(file_path)
-            item_data = self._read_json_file(file_path)
-            self._items = {my_item_id: Asset(my_item_id, details["name"], f"cdn/{self._version_number}/img/item/{details["image"]["full"]}") for my_item_id, details in item_data["data"].items()}
+        if str(item_id) != "0":
+            if self._version_number == "":
+                raise RuntimeError("Version number hasn't been set; can't get items from Data Dragon.")
 
-        item_details = self._items.get(str(item_id))
-        if item_details is None:
-            raise ValueError(f"Item Id Not Found: {item_id}")
-        #self.get_file(item_details.icon_path)
+            if self._items is None:
+                file_path = f"cdn/{self._version_number}/data/en_US/item.json"
+                self.get_file(file_path)
+                item_data = self._read_json_file(file_path)
+                self._items = {my_item_id: Asset(my_item_id, details["name"], f"cdn/{self._version_number}/img/item/{details["image"]["full"]}") for my_item_id, details in item_data["data"].items()}
+
+            item_details = self._items.get(str(item_id))
+            if item_details is None:
+                raise ValueError(f"Item Id Not Found: {item_id}")
+            #self.get_file(item_details.icon_path)
+        else:
+            item_details = Asset("0", "None", "")
+
         return item_details
 
     def get_summoner_spell_details(self, summoner_spell_id: str) -> Asset:

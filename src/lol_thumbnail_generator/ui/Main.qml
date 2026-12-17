@@ -1,6 +1,8 @@
+import QtCore
 import QtQuick
 import QtQuick.Controls.Basic
 import QtQuick.Layouts
+import QtQuick.Dialogs
 
 Window {
     width: 800
@@ -9,7 +11,7 @@ Window {
     title: "League of Legends Thumbnail Generator"
 
     function getMatchResults() {
-        match_results.text = backend.get_match_results("api key", "match id", "GoldenDango", "49583")
+        match_results.text = backend.get_match_results(api_key.text, match_id.text, player_name.text, player_tagline.text)
         
         skinModel.clear()
         let skins = backend.get_skins()
@@ -42,6 +44,30 @@ Window {
                 }
                 TextField {
                     id: api_key
+                }
+            }
+            RowLayout{
+                Text {
+                    text: "Match Id: "
+                }
+                TextField {
+                    id: match_id
+                }
+            }
+            RowLayout{
+                Text {
+                    text: "Player Name: "
+                }
+                TextField {
+                    id: player_name
+                }
+            }
+            RowLayout{
+                Text {
+                    text: "Player Tagline: "
+                }
+                TextField {
+                    id: player_tagline
                 }
             }
             Button {
@@ -88,11 +114,31 @@ Window {
                     }
                 }
             }
-            
-            Button {
-                text: "Generate image..."
-                palette.buttonText: "black"
-                onClicked:  generateImage()
+            RowLayout {
+                Button {
+                    text: "Preview image..."
+                    palette.buttonText: "black"
+                    onClicked:  generateImage()
+                }
+                Button {
+                    text: "Save image..."
+                    palette.buttonText: "black"
+                    onClicked:  saveFileDialog.open()
+                }
+            }
+            FileDialog {
+                id: saveFileDialog
+                title: "Save File"
+                fileMode: FileDialog.SaveFile
+                currentFolder: StandardPaths.standardLocations(StandardPaths.PicturesLocation)[0]
+                defaultSuffix: "png"
+                nameFilters: ["PNG images (*.png)", "All files (*)"]
+
+                onAccepted: {
+                    // selectedFile returns a QUrl (e.g., "file:///C:/Users/Name/Pictures/output.png")
+                    console.log("Saving to:", selectedFile)
+                    backend.generate_image(selectedFile)
+                }
             }
         }
     }
